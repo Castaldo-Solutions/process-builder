@@ -1,4 +1,4 @@
-# Guida al JSON di Input — Process Builder
+# Guida al JSON di Input: Process Builder
 
 Questo documento descrive lo schema JSON che lo script `scripts/generate_swimlane.py` accetta in input. Lo script produce un file `.drawio` pronto per essere aperto in diagrams.net.
 
@@ -20,7 +20,7 @@ Non scrivere mai XML draw.io a mano: produci solo il JSON, poi lancia lo script.
 |-------|------|--------------|---------|-------------|
 | `title` | string | no | "processo" | Usato per il nome file di default |
 | `legend` | boolean | no | `false` | Se `true`, aggiunge la legenda sotto il diagramma |
-| `phases` | array | si | — | Lista delle fasi (puo essere anche una sola) |
+| `phases` | array | si | - | Lista delle fasi (puo essere anche una sola) |
 
 Nota sulla legenda: di default e **disattivata**. Attivala solo se il diagramma e destinato a qualcuno che non conosce la notazione BPMN.
 

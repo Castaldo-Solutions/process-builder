@@ -1,4 +1,4 @@
-# Process Builder — Guida allo Stile Visivo Swimlane
+# Process Builder: Guida allo Stile Visivo Swimlane
 
 Questo documento definisce la palette, le forme e le convenzioni visive del Process Builder.
 
@@ -59,7 +59,7 @@ Notazione BPMN: rettangolo arrotondato.
 ### Gateway (Decision)
 Notazione BPMN: rombo. Esistono tre tipi, distinti dal simbolo interno.
 
-#### Gateway esclusivo (XOR) — il piu comune
+#### Gateway esclusivo (XOR): il piu comune
 Una sola strada si attiva a valle (si/no, A/B/C).
 - Forma: rombo
 - Sfondo: `#FFE699` (giallo paglierino)
@@ -171,14 +171,14 @@ Font: 9pt, italic, colore associato allo strumento.
 | Elemento | Larghezza | Altezza |
 |----------|-----------|---------|
 | Phase container (altezza per lane) | calcolato in base al contenuto | 40 (header) + N_lanes x 140 |
-| Lane header (larghezza label) | 30 px | — |
+| Lane header (larghezza label) | 30 px | - |
 | Task (action) | 140 px | 50 px |
 | Gateway (decision) | 90 px | 90 px |
 | START / END | 40 px | 40 px |
 | Link event | 25 px | 25 px |
 | Pain point | 160 px | 55 px |
-| Spaziatura orizzontale tra centri (colonne) | 180 px | — |
-| Margine verticale nella lane (y del task) | 45 px dall'alto | — |
+| Spaziatura orizzontale tra centri (colonne) | 180 px | - |
+| Margine verticale nella lane (y del task) | 45 px dall'alto | - |
 
 **Perche lane alte 140 px?** Servono 50 px per il task, 20 px per la tool label sotto, 20 px per la freccia di collegamento pain point se presente, piu margini superiori/inferiori (15 px x 2). Questo evita sovrapposizioni e lascia respiro.
 
@@ -193,7 +193,7 @@ Quando presente, include:
 - END (cerchio spesso rosso)
 - Task (rettangolo arrotondato)
 - Gateway XOR (rombo con X)
-- Gateway AND (rombo con +) — solo se presente nel diagramma
+- Gateway AND (rombo con +): solo se presente nel diagramma
 - Link event (cerchio con freccia, con label "A")
 - Pain point (rettangolo rosa)
 
@@ -207,7 +207,7 @@ La legenda si disegna **sotto l'ultimo phase container**, distanziata di 40 px, 
 - Nomi delle fasi: MAIUSCOLO (es. "FASE 1 - CHIUSURA LAVORI")
 - Testo nei task: verbo all'infinito o imperativo (es. "Completare il lavoro", "Inviare le foto")
 - Testo nei gateway: domanda con "?" finale (es. "Approvato?", "Compliant?"), breve (max ~5 parole: deve stare dentro il rombo)
-- Pain point: "(!) PAIN POINT N: [descrizione breve, max 12 parole]" — la numerazione e GLOBALE su tutto il diagramma (non riparte da 1 a ogni fase); lo script numera da solo, non mettere il numero nella label
+- Pain point: "(!) PAIN POINT N: [descrizione breve, max 12 parole]". La numerazione e GLOBALE su tutto il diagramma (non riparte da 1 a ogni fase); lo script numera da solo, non mettere il numero nella label
 - Label link event: una singola lettera maiuscola (A, B, C) o un numero (1, 2, 3)
 
 ---

@@ -748,8 +748,8 @@ def draw_info_panel(root_elem, xml_id, label, x, y):
 
 def draw_edge(root, source_xml, target_xml, parent, label="", color="#000000",
               is_return=False, exit_hint=None, entry_hint=None):
-    """exit_hint: None | "right" | "top" | "bottom" — lato di uscita preferito
-    dalla sorgente. entry_hint: None | "left" — lato di ingresso preferito.
+    """exit_hint: None | "right" | "top" | "bottom": lato di uscita preferito
+    dalla sorgente. entry_hint: None | "left": lato di ingresso preferito.
     Usati per separare le frecce attorno ai gateway ed evitare sovrapposizioni."""
     eid = new_id()
     style_parts = [
@@ -1363,7 +1363,7 @@ def main():
         "si" if data.get("legend", False) else "no"
     ))
     if rep.warnings:
-        print("  Avvisi: {} (vedi sopra) — il file e stato generato comunque.".format(
+        print("  Avvisi: {} (vedi sopra): il file e stato generato comunque.".format(
             len(rep.warnings)))
 
 

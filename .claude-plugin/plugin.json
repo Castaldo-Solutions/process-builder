@@ -1,7 +1,7 @@
 {
   "name": "process-builder",
   "displayName": "Process Builder",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Interview-first business process mapping: Claude asks who does what, with which tool and where it hurts, then draws an AS-IS or TO-BE swimlane diagram in draw.io format, with BPMN notation and pain points.",
   "author": {
     "name": "Castaldo Solutions",

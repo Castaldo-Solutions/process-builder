@@ -18,9 +18,9 @@ description: >
 Questa skill guida la creazione di swimlane diagram professionali in notazione **ibrida BPMN con palette curata**, esportati come file `.drawio` pronti per diagrams.net.
 
 **Leggi questi file prima di fare qualsiasi cosa:**
-- `references/interview-guide.md` — come condurre l'intervista (AS-IS e TO-BE) e come decidere se servono fasi
-- `references/style-guide.md` — forme, colori, simboli BPMN adottati
-- `references/drawio-xml-guide.md` — schema del JSON di input per lo script
+- `references/interview-guide.md`: come condurre l'intervista (AS-IS e TO-BE) e come decidere se servono fasi
+- `references/style-guide.md`: forme, colori, simboli BPMN adottati
+- `references/drawio-xml-guide.md`: schema del JSON di input per lo script
 
 Esempi completi di JSON pronti da studiare: cartella `examples/` (fase unica, tre fasi con link event, TO-BE con info panel).
 
@@ -30,10 +30,10 @@ Esempi completi di JSON pronti da studiare: cartella `examples/` (fase unica, tr
 
 Prima di produrre qualsiasi JSON o diagramma, verifica di avere TUTTE e quattro queste informazioni. Se ne manca anche solo una, NON generare: fai domande (una per turno, come da `interview-guide.md`).
 
-1. **Chi fa cosa** — la lista completa degli attori (ruoli, non nomi) e, per ciascuno, le azioni concrete che compie. Se non sai in quale lane mettere un'azione, l'informazione non e completa.
-2. **Quando** — cosa fa scattare il processo (trigger), in che ordine avvengono le azioni, chi passa la palla a chi, e dove finisce il processo.
-3. **Con quale strumento** — per ogni azione, lo strumento usato (email, Excel, gestionale, WhatsApp, telefono, carta...). Gli handoff tra strumenti sono la sede tipica dei pain point: non tirare a indovinare.
-4. **Le decisioni** — esistono punti in cui qualcuno decide o approva? Da cosa dipende la decisione? Cosa succede in caso di si e in caso di no? Ogni "se... allora..." raccontato dall'utente e un gateway da chiarire.
+1. **Chi fa cosa**: la lista completa degli attori (ruoli, non nomi) e, per ciascuno, le azioni concrete che compie. Se non sai in quale lane mettere un'azione, l'informazione non e completa.
+2. **Quando**: cosa fa scattare il processo (trigger), in che ordine avvengono le azioni, chi passa la palla a chi, e dove finisce il processo.
+3. **Con quale strumento**: per ogni azione, lo strumento usato (email, Excel, gestionale, WhatsApp, telefono, carta...). Gli handoff tra strumenti sono la sede tipica dei pain point: non tirare a indovinare.
+4. **Le decisioni**: esistono punti in cui qualcuno decide o approva? Da cosa dipende la decisione? Cosa succede in caso di si e in caso di no? Ogni "se... allora..." raccontato dall'utente e un gateway da chiarire.
 
 Se l'utente fornisce una descrizione gia completa su tutti e quattro i punti, procedi senza domande inutili. Se la descrizione e parziale, chiedi SOLO cio che manca: non ripartire da zero con l'intervista completa. Non inventare mai attori, strumenti o decisioni non menzionati: un diagramma plausibile ma inventato e peggio di una domanda in piu.
 
@@ -43,9 +43,9 @@ Se l'utente fornisce una descrizione gia completa su tutti e quattro i punti, pr
 
 Non scrivere mai XML draw.io a mano. Il formato e delicato e un errore di escape rende il file inutilizzabile. L'unico modo corretto e:
 
-**Passo A — crea il JSON** che descrive il processo (schema in `references/drawio-xml-guide.md`), salvalo come `[nome_processo].json`.
+**Passo A: crea il JSON** che descrive il processo (schema in `references/drawio-xml-guide.md`), salvalo come `[nome_processo].json`.
 
-**Passo B — esegui lo script:**
+**Passo B: esegui lo script:**
 ```bash
 python <path-skill>/scripts/generate_swimlane.py [nome_processo].json [output].drawio
 ```
@@ -61,8 +61,8 @@ Fotografia del processo cosi com'e: chi fa cosa, quando, con quale strumento, do
 
 ### Modalita TO-BE
 Propone il processo ottimizzato in 2 varianti:
-- **Quick Win** — automazioni leggere, realizzabili in 2-4 settimane con strumenti gia disponibili
-- **Full Automation** — scenario target con integrazioni profonde o investimenti significativi
+- **Quick Win**: automazioni leggere, realizzabili in 2-4 settimane con strumenti gia disponibili
+- **Full Automation**: scenario target con integrazioni profonde o investimenti significativi
 
 ---
 
@@ -71,7 +71,7 @@ Propone il processo ottimizzato in 2 varianti:
 ### 1. Intervista
 Conduci l'intervista seguendo `references/interview-guide.md` (sezione AS-IS). Segui i principi guida: una domanda per turno, parafrasa sempre, non proporre soluzioni ancora.
 
-**Sezione F — Fasi: attenzione particolare.** Non creare fasi separate solo perche il processo e lungo. Usa una fase separata solo se tra un blocco e l'altro cambiano almeno due tra: attori dominanti, strumenti principali, scopo operativo. In caso contrario, il diagramma resta a fase unica. Vedi gli esempi nella guida per allenare il giudizio.
+**Sezione F. Fasi: attenzione particolare.** Non creare fasi separate solo perche il processo e lungo. Usa una fase separata solo se tra un blocco e l'altro cambiano almeno due tra: attori dominanti, strumenti principali, scopo operativo. In caso contrario, il diagramma resta a fase unica. Vedi gli esempi nella guida per allenare il giudizio.
 
 ### 2. Conferma
 Prima di generare il JSON, riassumi il processo nel formato strutturato indicato in `interview-guide.md` (sezione "Conferma prima di disegnare") e chiedi conferma esplicita.
@@ -84,15 +84,19 @@ Traduci il processo in JSON. Schema completo e tipi di elemento in `references/d
 Decisione chiave sulla legenda: se il diagramma e per un cliente che conosce BPMN o per uso interno, lascia `"legend": false`. Attivala solo se il destinatario e uno stakeholder non tecnico che ha bisogno di riferimenti visivi.
 
 Ricordati dei tipi BPMN:
-- Decisione -> `gateway_xor` (rombo con X) — il default per si/no
+- Decisione -> `gateway_xor` (rombo con X): il default per si/no
 - Parallelismo -> `gateway_and` (rombo con +)
 - Pain point -> tipo dedicato, metti `target` con l'id del task problematico per il collegamento tratteggiato
 - Cross-lane lungo -> coppia `link_out` / `link_in` con stessa `link_label` invece di una freccia lunga
 
-### 4. Esegui lo script e consegna
+### 4. Esegui lo script, guarda il risultato e consegna
 ```bash
 python <path>/scripts/generate_swimlane.py nome_processo.json nome_processo.drawio
+# se nell'ambiente c'e draw.io desktop, esporta un'anteprima da guardare
+drawio --export --format png --output nome_processo.png nome_processo.drawio
 ```
+
+Un file valido puo essere illeggibile: il difetto tipico e l'etichetta troppo lunga, tagliata dal bordo del task o del titolo di fase. Se puoi esportare l'anteprima, guardala prima di consegnare; se non puoi, chiedi all'utente di aprire il file e dirti se qualche testo e tagliato. Si corregge accorciando la label nel JSON e rigenerando, mai ritoccando il .drawio a mano.
 
 Presenta il link al file e aggiungi un commento sintetico: fasi, attori, pain point, strumenti principali.
 
@@ -127,10 +131,10 @@ Nomi file:
 - `[cliente]_[processo]_to-be_full-automation.drawio`
 
 Nel JSON, usa i tipi dedicati per distinguere:
-- `action_auto` (verde) — task automatizzato che prima era manuale
-- `action_new` (azzurro) — task introdotto ex novo dal TO-BE
-- `action_deleted` (tratteggiato grigio, da usare con parsimonia) — se vuoi far vedere cosa hai rimosso
-- `info_panel` (pannello azzurro) — varianze di dipartimento o di scenario in un TO-BE **generalizzato**
+- `action_auto` (verde): task automatizzato che prima era manuale
+- `action_new` (azzurro): task introdotto ex novo dal TO-BE
+- `action_deleted` (tratteggiato grigio, da usare con parsimonia): se vuoi far vedere cosa hai rimosso
+- `info_panel` (pannello azzurro): varianze di dipartimento o di scenario in un TO-BE **generalizzato**
 
 I pain point risolti NON vanno riportati nel TO-BE: sono stati risolti.
 

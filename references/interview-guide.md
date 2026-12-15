@@ -1,4 +1,4 @@
-# Guida all'Intervista — Process Builder
+# Guida all'Intervista: Process Builder
 
 Questo documento guida la raccolta dati per AS-IS e TO-BE. Non è un modulo da compilare: è una bussola. Le domande vanno poste in modo conversazionale, adattando il linguaggio all'interlocutore, e vanno riordinate in base a quello che emerge.
 
@@ -18,14 +18,14 @@ La qualità del diagramma dipende al 90% da questa fase. Se esci da qui con dati
 
 ## Intervista AS-IS
 
-### Fase A — Contesto (apre la conversazione)
+### Fase A: Contesto (apre la conversazione)
 
 1. "Di che processo stiamo parlando? Ha un nome interno?"
 2. "Cosa produce o abilita alla fine? Qual è il risultato atteso?"
 3. "Con che frequenza gira? È giornaliero, settimanale, su richiesta?"
 4. "Cosa fa scattare il processo? Qual è l'evento che lo avvia?"
 
-### Fase B — Attori (chi c'è in gioco)
+### Fase B: Attori (chi c'è in gioco)
 
 5. "Chi è coinvolto dall'inizio alla fine? Elenchiamo ruoli, non nomi di persone."
    - Per ogni attore annota: nome del ruolo, team/reparto, se è interno o esterno all'azienda.
@@ -34,7 +34,7 @@ La qualità del diagramma dipende al 90% da questa fase. Se esci da qui con dati
 
 Obiettivo minimo di questa fase: avere la lista completa degli attori. Se sei insicuro, non andare avanti: torna indietro. Un attore dimenticato spesso si traduce in pain point nascosti.
 
-### Fase C — Flusso (cosa succede, in ordine)
+### Fase C: Flusso (cosa succede, in ordine)
 
 Procedi attore per attore, partendo da chi tocca per primo il processo. Per ogni attività chiedi sempre queste quattro cose:
 
@@ -50,7 +50,7 @@ Domande di rinforzo da usare quando serve:
 - "Ci sono eccezioni importanti da includere nel diagramma, anche se capitano raramente?"
 - "Dove finisce il processo? Come si riconosce che è completato?"
 
-### Fase D — Strumenti e handoff
+### Fase D: Strumenti e handoff
 
 Spesso il grosso dei pain point sta qui. Chiedi in modo mirato:
 
@@ -59,7 +59,7 @@ Spesso il grosso dei pain point sta qui. Chiedi in modo mirato:
 10. "Ci sono dati che vengono inseriti più di una volta, in posti diversi?"
 11. "Come passano le informazioni da un attore al successivo? Email, chat, gestionale, telefono, carta?"
 
-### Fase E — Pain point
+### Fase E: Pain point
 
 Non chiedere "quali sono i pain point?" in modo astratto. Usa questa scaletta:
 
@@ -74,7 +74,7 @@ Ogni pain point deve avere: descrizione breve (max 12 parole), chi lo subisce (a
 
 ---
 
-## Fase F — Fasi del processo (SEZIONE CRITICA)
+## Fase F: Fasi del processo (SEZIONE CRITICA)
 
 Questa parte è quella che più spesso viene gestita male. Leggila con attenzione: vale per AS-IS e TO-BE.
 
@@ -120,31 +120,31 @@ L'utente ha l'ultima parola. Se insiste su una divisione che tu consideri forzat
 
 ### Esempi concreti (da usare come riferimento)
 
-Esempio 1 — "Gestione Eventi" (TRE FASI GIUSTIFICATE):
+Esempio 1: "Gestione Eventi" (TRE FASI GIUSTIFICATE):
 - Pre-evento: marketing + commerciale, usano CRM + email, scopo = vendita biglietti e preparazione.
 - In-evento: operations + tecnici, usano radio + tablet + checklist, scopo = esecuzione.
 - Post-evento: amministrazione + customer care, usano gestionale + email, scopo = fatturazione e feedback.
 → 3 fasi, ognuna con attori, strumenti e scopo diversi.
 
-Esempio 2 — "Richiesta ferie" (FASE UNICA):
+Esempio 2: "Richiesta ferie" (FASE UNICA):
 - Dipendente compila richiesta, HR valuta, approva, registra.
 - Stessi attori dall'inizio alla fine, stessi strumenti (gestionale HR + email), stesso scopo.
 → Nessuna fase separata. Diagramma unico anche se il flusso è lungo.
 
-Esempio 3 — "Chiusura lavori + Correttivo" (DUE FASI GIUSTIFICATE):
+Esempio 3: "Chiusura lavori + Correttivo" (DUE FASI GIUSTIFICATE):
 - Chiusura lavori: Team Cantiere + Amministratore + Ufficio Tecnico, scopo = chiudere il lavoro fatto.
 - Richiesta correttivo: Amministratore + Ufficio Tecnico + Team Cantiere, scopo = gestire una richiesta di rework.
 - Gli attori sono gli stessi MA lo scopo operativo è nettamente diverso (un flusso chiude, l'altro apre un problema) e il trigger è diverso.
 → 2 fasi, giustificate dal cambio di scopo.
 
-Esempio 4 — "Onboarding cliente" (FASE UNICA tipicamente):
+Esempio 4: "Onboarding cliente" (FASE UNICA tipicamente):
 - Commerciale raccoglie dati, back office crea cartella, IT crea account.
 - Stesso scopo: portare il cliente dallo stato "firmato" a "operativo". Attori in sequenza ma nessun gruppo si alterna nettamente.
 → Fase unica, anche se ci sono 3 attori diversi che si passano la palla.
 
 ---
 
-### Fase G — Domanda di chiusura AS-IS
+### Fase G: Domanda di chiusura AS-IS
 
 "C'è qualcosa che non ti ho chiesto e che conta? Un'eccezione, un caso particolare, qualcosa che succede raramente ma che nel diagramma andrebbe incluso?"
 
@@ -163,21 +163,21 @@ TRIGGER: [cosa lo fa partire]
 FREQUENZA: [quanto spesso gira]
 
 ATTORI ([N]):
-- [Nome ruolo] — [team/reparto, interno/esterno]
+- [Nome ruolo]: [team/reparto, interno/esterno]
 - ...
 
 STRUTTURA A FASI: [N fasi, con motivazione, oppure "fase unica"]
-1. [Nome fase] — [una riga su cosa succede]
+1. [Nome fase]: [una riga su cosa succede]
 2. ...
 
 FLUSSO (per fase):
-Fase 1 — [nome]:
+Fase 1, [nome]:
  - [Attore] fa [azione] con [strumento]
  - [Attore] decide [domanda?]: sì → [...]; no → [...]
  - ...
 
 PAIN POINT ([N]):
- - [#1] [descrizione] — subito da [attore], passo [riferimento]
+ - [#1] [descrizione]: subito da [attore], passo [riferimento]
  - ...
 
 Correggo qualcosa prima di disegnare?
@@ -191,13 +191,13 @@ Aspetta l'ok esplicito prima di procedere alla generazione del JSON. Un giro di 
 
 L'obiettivo è capire aspirazioni e vincoli PRIMA di proporre soluzioni. Non partire con "io farei così": ascolta.
 
-### Fase A — Visione
+### Fase A: Visione
 
 1. "Se questo processo funzionasse perfettamente, cosa sarebbe diverso da oggi?"
 2. "Qual è il pain point che ti pesa di più? Quello che, risolto, cambia davvero la giornata di chi lavora nel processo?"
 3. "Ci sono processi simili nella tua azienda che già funzionano bene? Cosa li fa funzionare?"
 
-### Fase B — Vincoli
+### Fase B: Vincoli
 
 4. "Quali strumenti o sistemi attuali NON sono sostituibili? (contratti in essere, decisioni di gruppo, integrazioni vincolanti)"
 5. "Budget: preferite soluzioni a basso costo o siete aperti a investimenti più seri?"
@@ -205,7 +205,7 @@ L'obiettivo è capire aspirazioni e vincoli PRIMA di proporre soluzioni. Non par
 7. "Resistenza al cambiamento: ci sono persone che potrebbero frenare l'adozione?"
 8. "Compliance: ci sono vincoli normativi che limitano cosa si può automatizzare?"
 
-### Fase C — Roadmap
+### Fase C: Roadmap
 
 9. "Preferite partire da un cambio piccolo e rapido (quick win) o ripensare il processo da zero?"
 10. "Avete risorse tecniche interne (IT, dev) o dovete affidarvi a un partner?"
